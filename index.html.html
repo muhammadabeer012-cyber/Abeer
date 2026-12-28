@@ -1,0 +1,631 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* FIRST PAGE */
+#firstPage {
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle, #43002e, #08000f);
+    font-family: Arial;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.heart {
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    background: linear-gradient(135deg,#ffb0e3,#ff008c);
+    transform: rotate(-45deg);
+    box-shadow: 0 0 40px #ff008c;
+    animation: beat 1s infinite;
+    z-index: 2;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#ffb0e3,#ff008c);
+}
+
+.heart::before { top: -55px; }
+.heart::after { left: 55px; }
+
+@keyframes beat {
+    50% { scale: 1.1; }
+}
+
+.heart.break {
+    animation: baseBreak 1s forwards;
+}
+
+.heart.break::before {
+    animation: leftBreak 1s forwards;
+}
+
+.heart.break::after {
+    animation: rightBreak 1s forwards;
+}
+
+@keyframes leftBreak {
+    to {
+        transform: translate(-100px,100px) rotate(-40deg);
+        opacity: 0;
+    }
+}
+
+@keyframes rightBreak {
+    to {
+        transform: translate(100px,100px) rotate(40deg);
+        opacity: 0;
+    }
+}
+
+@keyframes baseBreak {
+    to {
+        transform: rotate(-45deg) translate(-80px,80px);
+        opacity: 0;
+    }
+}
+
+/* BOW */
+.bow {
+    position: absolute;
+    left: 8%;
+    top: 50%;
+    width: 65px;
+    height: 125px;
+    border: 7px solid #e8b45b;
+    border-left: none;
+    border-radius: 0 100% 100% 0;
+    transform: translateY(-50%);
+    z-index: 5;
+    filter: drop-shadow(0 0 8px gold);
+}
+
+.bow::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2px;
+    height: 125px;
+    background: white;
+}
+
+.arrow {
+    position: absolute;
+    left: calc(8% + 5px);
+    top: 50%;
+    width: 0;
+    height: 5px;
+    background: #f5d18a;
+    opacity: 0;
+    z-index: 10;
+    transform: translateY(-50%);
+}
+
+.arrow::before {
+    content: "";
+    position: absolute;
+    right: -16px;
+    top: -6px;
+    border-left: 20px solid #e8b45b;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+}
+
+.arrow::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -8px;
+    width: 20px;
+    height: 20px;
+    border-left: 3px solid white;
+    transform: rotate(-45deg);
+}
+
+.arrow.shoot {
+    animation: shoot 1.3s ease-in forwards;
+}
+
+@keyframes shoot {
+    0% {
+        width: 0;
+        left: calc(8% + 5px);
+        opacity: 1;
+    }
+    15% { width: 100px; }
+    100% {
+        width: 100px;
+        left: calc(50% - 65px);
+        opacity: 1;
+    }
+}
+
+.hide {
+    opacity: 0 !important;
+    transition: opacity .5s;
+}
+
+#startBtn {
+    position: absolute;
+    bottom: 12%;
+    padding: 15px 35px;
+    border: 1px solid pink;
+    border-radius: 40px;
+    background: linear-gradient(45deg,#ff008c,#9900ff);
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 0 25px #ff1493;
+    z-index: 20;
+}
+
+/* SECOND PAGE */
+#birthdayPage {
+    display: none;
+    font-family: 'Poppins',sans-serif;
+    background: linear-gradient(135deg,#ffb6d9,#ff70ad,#e88cff);
+    color: white;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+#birthdayPage:before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+    radial-gradient(circle at 20% 20%,#fff8 0,transparent 25%),
+    radial-gradient(circle at 80% 70%,#fff5 0,transparent 30%);
+    pointer-events: none;
+}
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.card {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    padding: 40px 25px;
+    border: 1px solid #ffffff70;
+    border-radius: 35px;
+    background: #ffffff25;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 20px 60px #b51d6640;
+    position: relative;
+    z-index: 2;
+}
+
+.small-title {
+    letter-spacing: 5px;
+    font-size: 12px;
+}
+
+h1 {
+    font-family: 'Great Vibes',cursive;
+    font-size: clamp(55px,12vw,90px);
+    margin: 15px 0;
+    text-shadow: 0 5px 20px #c52b7780;
+}
+
+.name {
+    color: white;
+    font-size: clamp(40px,9vw,65px);
+}
+
+.cake {
+    font-size: 110px;
+    margin: 20px 0;
+    animation: cake 2s infinite ease-in-out;
+    filter: drop-shadow(0 10px 15px #bd377b70);
+}
+
+@keyframes cake {
+    0%,100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-15px) rotate(3deg); }
+}
+
+.description {
+    line-height: 2;
+    font-size: 15px;
+    margin: 20px auto;
+    max-width: 480px;
+}
+
+.btn {
+    border: none;
+    padding: 15px 30px;
+    margin: 10px 5px;
+    border-radius: 50px;
+    color: #d63384;
+    background: white;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 8px 25px #a92a6b50;
+}
+
+.btn:hover {
+    transform: translateY(-5px) scale(1.04);
+}
+
+#surprise {
+    display: none;
+    margin-top: 30px;
+    animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* FLOWER BOUQUET */
+.bouquet {
+    display: none;
+    font-size: clamp(100px,25vw,170px);
+    margin: 25px auto;
+    filter: drop-shadow(0 10px 20px #bd377b70);
+}
+
+.bouquet.show {
+    display: block;
+    animation: bouquetShow 1.5s ease forwards;
+}
+
+@keyframes bouquetShow {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(-30deg);
+    }
+    70% {
+        transform: scale(1.2) rotate(10deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+.flower-text {
+    font-size: 20px;
+    color: white;
+    font-weight: 600;
+    text-shadow: 0 3px 10px #b51d66;
+}
+
+.floating-heart {
+    position: fixed;
+    bottom: -50px;
+    animation: float 9s linear forwards;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(0); opacity: 0; }
+    15% { opacity: 1; }
+    100% { transform: translateY(-115vh) rotate(360deg); opacity: 0; }
+}
+
+#musicBtn {
+    position: fixed;
+    top: 10px;
+    right: 20px;
+    z-index: 5;
+    border: none;
+    border-radius: 50px;
+    background: white;
+    color: #e13c91;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.gift {
+    font-size: 90px;
+    cursor: pointer;
+    display: inline-block;
+    animation: gift 1.5s infinite;
+}
+
+@keyframes gift {
+    0%,100% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg) scale(1.1); }
+}
+
+footer {
+    margin-top: 30px;
+    font-size: 12px;
+    opacity: .9;
+}
+
+@media(max-width:500px) {
+    .bow {
+        left: 3%;
+    }
+    .arrow {
+        left: calc(3% + 5px);
+    }
+    .card {
+        padding: 30px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIRST PAGE -->
+<div id="firstPage">
+
+    <div class="heart" id="heart"></div>
+    <div class="bow" id="bow"></div>
+    <div class="arrow" id="arrow"></div>
+
+    <button id="startBtn" onclick="startSurprise()">
+        Open Surprise 🎁
+    </button>
+
+</div>
+
+<!-- BIRTHDAY PAGE -->
+<div id="birthdayPage">
+
+<button id="musicBtn" onclick="toggleMusic()">
+    🎵 Play Music
+</button>
+
+<audio id="music" loop>
+    <source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+<div class="page">
+<div class="card">
+
+    <p class="small-title">✨ TODAY IS ALL ABOUT YOU ✨</p>
+
+    <h1>Happy Birthday</h1>
+    <h1 class="name">Princess 💗</h1>
+
+    <div class="cake">🎂</div>
+
+    <p class="description">
+        To the most beautiful soul,
+        <br>
+        May your smile always shine brighter than stars. ✨
+        <br><br>
+        May every moment of your life be filled with
+        love, happiness, magic and beautiful memories.
+        <br><br>
+        You deserve all the happiness in this world! 🌹
+    </p>
+
+    <button class="btn" onclick="openGift()">
+        🎁 Open Your Gift
+    </button>
+
+    <button class="btn" onclick="celebrate()">
+        🎉 Celebrate
+    </button>
+
+    <div id="surprise">
+
+        <h1 style="font-size:55px">For You 💕</h1>
+
+        <div class="gift">🎁</div>
+
+        <!-- FLOWER BOUQUET -->
+        <div class="bouquet" id="bouquet">
+            💐
+        </div>
+
+        <h2 class="flower-text">
+            A Beautiful Bouquet For You 🌹
+        </h2>
+
+        <p class="description">
+            These flowers are just for you, Princess! 💗
+            <br><br>
+            May your life always bloom with happiness,
+            love and beautiful memories.
+            <br><br>
+            You deserve all the flowers in the world! 🌸
+        </p>
+
+        <h2>You're Someone Special! 🌸</h2>
+
+        <p class="description">
+            On your special day, I just want to say...
+            <br><br>
+            Never stop smiling, never stop dreaming,
+            and never forget how precious you are.
+            <br><br>
+            May your life be as beautiful as your heart.
+            <br><br>
+            Happy Birthday, Princess! ❤️
+        </p>
+
+        <div style="font-size:40px">
+            🌹 💗 🦋 🌷
+        </div>
+
+    </div>
+
+    <footer>
+        Made with Aبeeر❤️
+        <br>
+        Your Special Birthday Surprise
+    </footer>
+
+</div>
+</div>
+</div>
+
+<script>
+
+let started = false;
+
+function startSurprise() {
+
+    if (started) return;
+    started = true;
+
+    const heart = document.getElementById("heart");
+    const bow = document.getElementById("bow");
+    const arrow = document.getElementById("arrow");
+    const btn = document.getElementById("startBtn");
+
+    btn.style.display = "none";
+
+    arrow.classList.add("shoot");
+
+    setTimeout(() => {
+        heart.classList.add("break");
+        bow.classList.add("hide");
+        arrow.classList.add("hide");
+    }, 1300);
+
+    setTimeout(() => {
+        document.getElementById("firstPage").style.display = "none";
+        document.getElementById("birthdayPage").style.display = "block";
+        window.scrollTo(0, 0);
+    }, 2600);
+}
+
+
+const music = document.getElementById("music");
+let playing = false;
+
+function toggleMusic() {
+
+    if (!playing) {
+
+        music.play().then(() => {
+            playing = true;
+            document.getElementById("musicBtn").innerHTML = "⏸ Pause Music";
+        }).catch(() => {
+            alert("Please add birthday.mp3 in your project folder.");
+        });
+
+    } else {
+
+        music.pause();
+        playing = false;
+        document.getElementById("musicBtn").innerHTML = "🎵 Play Music";
+    }
+}
+
+
+function openGift() {
+
+    document.getElementById("surprise").style.display = "block";
+
+    const bouquet = document.getElementById("bouquet");
+
+    bouquet.classList.remove("show");
+
+    void bouquet.offsetWidth;
+
+    bouquet.classList.add("show");
+
+    document.getElementById("surprise").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+    celebrate();
+}
+
+
+function celebrate() {
+
+    const emojis = ["💗","💕","🌹","✨","🎉","💖","🦋","🌸"];
+
+    for (let i = 0; i < 80; i++) {
+
+        let item = document.createElement("div");
+
+        item.innerHTML = emojis[
+            Math.floor(Math.random() * emojis.length)
+        ];
+
+        item.style.position = "fixed";
+        item.style.left = Math.random() * 100 + "vw";
+        item.style.top = "-40px";
+        item.style.fontSize = (15 + Math.random() * 25) + "px";
+        item.style.zIndex = "10";
+        item.style.pointerEvents = "none";
+
+        document.body.appendChild(item);
+
+        let duration = 2000 + Math.random() * 3000;
+
+        item.animate([
+            { transform: "translateY(0) rotate(0deg)", opacity: 1 },
+            { transform: "translateY(110vh) rotate(600deg)", opacity: 0 }
+        ], {
+            duration: duration,
+            easing: "ease-in"
+        });
+
+        setTimeout(() => item.remove(), duration);
+    }
+}
+
+function createHearts() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "floating-heart";
+
+    heart.innerHTML = ["💗","💕","💖","🌸","✨"][
+        Math.floor(Math.random() * 5)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (6 + Math.random() * 6) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 12000);
+}
+
+setInterval(createHearts, 500);
+
+</script>
+
+</body>
+</html>
